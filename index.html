@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Digital Basic | DessertBloom</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #F48FB1;
+            --pink-dark: #EC407A;
+            --pink-soft: #FFF0F5;
+            --pink-light: #FCE4EC;
+            --white: #FFFFFF;
+            --brown: #6D3B48;
+            --text: #754B57;
+            --muted: #A17B87;
+            --border: #F8C9D9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #FFF9FB;
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #FCE4EC;
+        }
+
+        .navbar {
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            color: var(--pink-dark);
+        }
+
+        .logo span {
+            color: var(--brown);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-dark);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 50px;
+            background: var(--pink-dark);
+            color: white;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            transition: .3s;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #D81B60;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #EC407A40;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--pink-dark);
+            border: 2px solid var(--pink);
+        }
+
+        .btn-outline:hover {
+            background: var(--pink-soft);
+            color: var(--pink-dark);
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(135deg, #FFF0F5, #FCE4EC, #FFF8FB);
+            padding: 80px 0;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: white;
+            color: var(--pink-dark);
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 span {
+            color: var(--pink-dark);
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #916B77;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            border-radius: 35px;
+            box-shadow: 0 20px 50px #D77A9B35;
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: 25px;
+            left: -20px;
+            background: white;
+            padding: 18px 22px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #00000010;
+        }
+
+        .floating-card strong {
+            color: var(--pink-dark);
+            font-size: 20px;
+        }
+
+        /* SECTION */
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brown);
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        /* BENEFITS */
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px #EC407A08;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px #EC407A15;
+        }
+
+        .benefit-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            background: var(--pink-soft);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 34px;
+        }
+
+        .benefit-card h3 {
+            color: var(--brown);
+            margin-bottom: 12px;
+        }
+
+        .benefit-card p {
+            line-height: 1.7;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* PACKAGE */
+
+        .package-section {
+            background: var(--pink-soft);
+        }
+
+        .package-card {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid var(--pink);
+            box-shadow: 0 15px 40px #EC407A15;
+        }
+
+        .package-header {
+            background: linear-gradient(135deg, #F48FB1, #EC407A);
+            padding: 35px;
+            text-align: center;
+            color: white;
+        }
+
+        .package-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .package-body {
+            padding: 35px;
+        }
+
+        .price {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .old-price {
+            color: #BDA3AC;
+            text-decoration: line-through;
+        }
+
+        .new-price {
+            color: var(--pink-dark);
+            font-size: 42px;
+            font-weight: 900;
+        }
+
+        .package-list {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .package-list li {
+            padding: 13px 0;
+            border-bottom: 1px solid #FCE4EC;
+            font-size: 15px;
+        }
+
+        .package-list li::before {
+            content: "♡ ";
+            color: var(--pink-dark);
+            font-weight: 900;
+        }
+
+        .package-body .btn {
+            display: block;
+            text-align: center;
+            width: 100%;
+            padding: 17px;
+            font-size: 16px;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+            color: var(--muted);
+        }
+
+        /* PREVIEW */
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .preview-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .preview-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .preview-card div {
+            padding: 20px;
+        }
+
+        .preview-card h3 {
+            color: var(--brown);
+            margin-bottom: 10px;
+        }
+
+        .preview-card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        /* STEPS */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--pink-dark);
+            color: white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 20px;
+            margin: 0 auto 15px;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+            color: var(--brown);
+        }
+
+        .step p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        /* FAQ */
+
+        .faq {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        details {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--brown);
+        }
+
+        details p {
+            margin-top: 15px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        /* CTA */
+
+        .cta {
+            background: linear-gradient(135deg, #F48FB1, #EC407A);
+            text-align: center;
+            color: white;
+            padding: 70px 20px;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--pink-dark);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #6D3B48;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p, footer a {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #FCE4EC;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #FFFFFF30;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .hero-image img {
+                height: 350px;
+            }
+
+            .benefit-grid,
+            .preview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .nav-links .btn {
+                padding: 10px 14px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .benefit-grid,
+            .preview-grid,
+            .steps,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .floating-card {
+                left: 10px;
+            }
+
+            .package-body {
+                padding: 25px;
+            }
+
+            .new-price {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="container navbar">
+        <a href="#" class="logo">Dessert<span>Bloom</span> ♡</a>
+
+        <div class="nav-links">
+            <a href="#manfaat">Manfaat</a>
+            <a href="#paket">Paket</a>
+            <a href="#cara">Cara Pesan</a>
+            <a href="#paket" class="btn">Mulai Sekarang</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="container hero-content">
+
+        <div>
+            <span class="badge">♡ Solusi Digital untuk Usaha Dessert</span>
+
+            <h1>Usaha Dessert Kamu Lebih <span>Manis & Profesional!</span></h1>
+
+            <p>
+                Kenalkan produk dessert kamu dengan katalog digital yang cantik,
+                praktis, dan mudah dibagikan kepada calon pelanggan.
+                Cocok untuk usaha dessert rumahan maupun toko dessert.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#paket" class="btn">Lihat Paket ♡</a>
+                <a href="#manfaat" class="btn btn-outline">Pelajari Manfaat</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85"
+                 alt="Dessert cantik">
+
+            <div class="floating-card">
+                <strong>♡ Katalog Digital</strong>
+                <p>Produk lebih mudah dikenal!</p>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<!-- MANFAAT -->
+<section id="manfaat">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Kenapa Usaha Kamu Membutuhkan Katalog Digital?</h2>
+            <p>
+                Tampilkan produk dengan lebih menarik dan bantu pelanggan
+                mendapatkan informasi produk tanpa harus bertanya satu per satu.
+            </p>
+        </div>
+
+        <div class="benefit-grid">
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🍰</div>
+                <h3>Produk Lebih Menarik</h3>
+                <p>
+                    Foto dan informasi produk ditampilkan dengan rapi
+                    sehingga pelanggan lebih mudah melihat pilihan dessert.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">📱</div>
+                <h3>Mudah Dibagikan</h3>
+                <p>
+                    Katalog dapat dibagikan melalui WhatsApp,
+                    Instagram, dan media sosial lainnya.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🛍️</div>
+                <h3>Informasi Lebih Lengkap</h3>
+                <p>
+                    Pelanggan dapat melihat nama produk, harga,
+                    foto, dan deskripsi dalam satu tempat.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTOH PRODUK -->
+<section style="background:white;">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Produk Dessert Kamu Tampil Lebih Cantik</h2>
+            <p>
+                Katalog digital membantu menampilkan berbagai produk
+                dalam tampilan yang menarik dan terorganisir.
+            </p>
+        </div>
+
+        <div class="preview-grid">
+
+            <div class="preview-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85"
+                     alt="Cake">
+                <div>
+                    <h3>Cake & Birthday Cake</h3>
+                    <p>Tampilkan varian cake, ukuran, harga, dan pilihan rasa.</p>
+                </div>
+            </div>
+
+            <div class="preview-card">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85"
+                     alt="Ice cream dessert">
+                <div>
+                    <h3>Dessert Box</h3>
+                    <p>Perlihatkan produk dessert box dengan foto yang menarik.</p>
+                </div>
+            </div>
+
+            <div class="preview-card">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=85"
+                     alt="Pudding">
+                <div>
+                    <h3>Pudding & Sweet Treats</h3>
+                    <p>Susun pilihan menu agar pelanggan mudah memilih.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PAKET -->
+<section class="package-section" id="paket">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Paket Spesial untuk Usaha Dessert ♡</h2>
+            <p>
+                Mulai promosikan produk kamu dengan katalog digital
+                yang praktis dan terjangkau.
+            </p>
+        </div>
+
+        <div class="package-card">
+
+            <div class="package-header">
+                <h2>Katalog Digital Basic</h2>
+                <p>♡ Paket awal untuk usaha dessert ♡</p>
+            </div>
+
+            <div class="package-body">
+
+                <div class="price">
+                    <p class="old-price">Harga normal Rp75.000</p>
+                    <p class="new-price">Rp50.000</p>
+                    <p>Harga paket per toko</p>
+                </div>
+
+                <ul class="package-list">
+                    <li>Pembuatan katalog digital toko dessert</li>
+                    <li>Profil dan informasi toko</li>
+                    <li>Maksimal 5 produk dessert</li>
+                    <li>Foto produk</li>
+                    <li>Nama, harga, dan deskripsi produk</li>
+                    <li>Informasi kontak pemilik toko</li>
+                    <li>Informasi alamat atau lokasi toko</li>
+                    <li>Katalog mudah dibagikan kepada pelanggan</li>
+                    <li>1 kali revisi informasi katalog</li>
+                </ul>
+
+                <a href="#pesan" class="btn">Pesan Paket Sekarang ♡</a>
+
+                <p class="note">
+                    *Harga dan detail paket merupakan contoh penawaran
+                    yang dapat disesuaikan.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CARA PEMESANAN -->
+<section id="cara">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Cara Mendapatkan Paket</h2>
+            <p>Proses pemesanan mudah dan tidak ribet!</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Pilih Paket</h3>
+                <p>Pilih Katalog Digital Basic yang sesuai kebutuhan usaha kamu.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Isi Data Toko</h3>
+                <p>Lengkapi nama toko, kontak, informasi produk, dan foto dessert.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Proses Pembuatan</h3>
+                <p>Informasi toko dan produk disusun menjadi katalog digital.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Katalog Siap</h3>
+                <p>Katalog digital siap digunakan dan dibagikan kepada pelanggan.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--pink-soft);">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Pertanyaan yang Sering Ditanyakan</h2>
+        </div>
+
+        <div class="faq">
+
+            <details>
+                <summary>Apakah paket ini cocok untuk usaha rumahan?</summary>
+                <p>
+                    Ya, paket ini cocok untuk usaha dessert rumahan,
+                    UMKM, toko cake, bakery, pudding, brownies,
+                    donat, dan berbagai usaha dessert lainnya.
+                </p>
+            </details>
+
+            <details>
+                <summary>Berapa jumlah produk yang dapat ditampilkan?</summary>
+                <p>
+                    Paket Katalog Digital Basic dapat menampilkan
+                    maksimal 5 produk sesuai ketentuan paket.
+                </p>
+            </details>
+
+            <details>
+                <summary>Apakah katalog dapat dibagikan melalui WhatsApp?</summary>
+                <p>
+                    Ya, katalog digital dapat dibagikan melalui
+                    WhatsApp dan media sosial lainnya.
+                </p>
+            </details>
+
+            <details>
+                <summary>Apakah saya harus memiliki website sendiri?</summary>
+                <p>
+                    Tidak harus. Katalog dapat dibuat melalui layanan
+                    yang disediakan sesuai paket yang ditawarkan.
+                </p>
+            </details>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="pesan">
+    <h2>Mulai Kembangkan Usaha Dessert Kamu! ♡</h2>
+    <p>
+        Buat produk kamu lebih mudah dikenal dengan katalog digital
+        yang cantik, praktis, dan informatif.
+    </p>
+
+    <a href="#" class="btn" onclick="pesanPaket(); return false;">
+        Daftar Katalog Digital Basic
+    </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>DessertBloom ♡</h3>
+                <p>
+                    Platform pemesanan dessert yang membantu
+                    pemilik toko dan pelanggan menemukan
+                    berbagai dessert favorit.
+                </p>
+            </div>
+
+            <div>
+                <h3>Menu</h3>
+                <p><a href="#manfaat">Manfaat</a></p>
+                <p><a href="#paket">Paket</a></p>
+                <p><a href="#cara">Cara Pemesanan</a></p>
+            </div>
+
+            <div>
+                <h3>Kontak</h3>
+                <p>WhatsApp: 08xxxxxxxxxx</p>
+                <p>Email: dessertbloom@email.com</p>
+                <p>Instagram: @dessertbloom</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 DessertBloom. Made with love and sweetness ♡
+        </div>
+
+    </div>
+</footer>
+
+<script>
+    function pesanPaket() {
+        alert(
+            "Terima kasih telah tertarik dengan Katalog Digital Basic! " +
+            "Silakan hubungi admin untuk proses pendaftaran dan pemesanan."
+        );
+    }
+</script>
+
+</body>
+</html>
